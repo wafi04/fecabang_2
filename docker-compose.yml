@@ -1,0 +1,19 @@
+services:
+  blue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: blue
+    restart: always
+    ports:
+      - "3002:3000"
+    environment:
+      - NODE_ENV=production
+    env_file:
+      - .env.production
+    networks:
+      - blue-network
+
+networks:
+  blue-network:
+    driver: bridge
